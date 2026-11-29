@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1415bfc2_b31d12a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38091
+      },
+      "writtenOn": "2026-11-29T18:03:11Z",
+      "side": 1,
+      "message": "With this commit, screen unlocking using fingerprint recognition is possible on the OnePlus 13T device, but the fingerprint feature does not work properly in some financial apps. Supplementation is needed for this commit.",
+      "revId": "95464088e045bdbe2c81d2f8e27dcfc8698a0df1",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
