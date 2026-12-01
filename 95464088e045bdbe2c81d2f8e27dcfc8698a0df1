@@ -34,6 +34,24 @@
       "parentUuid": "1415bfc2_b31d12a9",
       "revId": "95464088e045bdbe2c81d2f8e27dcfc8698a0df1",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570d4ed3_723e6625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38091
+      },
+      "writtenOn": "2026-12-01T07:20:41Z",
+      "side": 1,
+      "message": "I have attached the log records and sent them to your email. Please take a look.\nI ended up sending three emails because some information was missing; disregard the first two and refer only to the final email.",
+      "parentUuid": "9dc108d2_ad70aafe",
+      "revId": "95464088e045bdbe2c81d2f8e27dcfc8698a0df1",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ],
   "submitRequirementResults": [

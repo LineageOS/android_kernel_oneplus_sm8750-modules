@@ -33,6 +33,24 @@
       "message": "paganic-bringup\nTested working on paganic, and paganic needs this.",
       "revId": "6a1d9e25f123bdffefee63f70f8e93406d6edd9f",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bfffcc_07e7e591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38091
+      },
+      "writtenOn": "2026-12-01T07:20:41Z",
+      "side": 1,
+      "message": "I tested this change on a PixelOS for the OnePlus 13T. Kakao Pay app fingerprint authentication still failed, and fingerprint unlock failed immediately afterward. \n\n1. Before opening Kakao Pay, fingerprint unlock worked normally, with the HAL reporting waitUiready times of 11–17 ms.\n2. In Kakao Pay, the HAL received touch-down and called resetUiready() on all four attempts, but the wait did not unblock before finger-up. waitUiready took 272–646 ms, and every attempt ended with captureImg errno\u003d10108.\n3. After dismissing the Kakao Pay prompt and immediately locking the screen, all four fingerprint unlock attempts failed in the same way. waitUiready took 373–721 ms, with the same capture error. A separate BiometricPrompt test in Settings succeeded.\nThis change alone did not resolve the issue.",
+      "parentUuid": "d614d072_9e94f615",
+      "revId": "6a1d9e25f123bdffefee63f70f8e93406d6edd9f",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
