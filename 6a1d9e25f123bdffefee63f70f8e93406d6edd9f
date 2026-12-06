@@ -69,6 +69,24 @@
       "parentUuid": "71bfffcc_07e7e591",
       "revId": "6a1d9e25f123bdffefee63f70f8e93406d6edd9f",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532c7d95_35d68c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38091
+      },
+      "writtenOn": "2026-12-06T03:21:25Z",
+      "side": 1,
+      "message": "If the issue was caused by the FOD bits being dropped during HWC composition, removing the FOD-layer check could help. However, the logcat I captured only shows that the fingerprint HAL waited for UI-ready until I lifted my finger. It doesn’t show whether LHBM failed to turn on or whether the UI_READY notification was missing or delayed.\nThe changes I’m currently using retain the FOD-layer check and preserve the fingerprint press bit through HWC composition. They also re-arm UI_READY on each physical touch and send the notification after confirming a fresh panel scan once LHBM turns on. I’ve verified on my Pagani that fingerprint authentication works both in Kakao Pay and on the lockscreen with these changes.\nThe proposed patch allows LHBM to turn on without a FOD layer while leaving UI_READY handling unchanged. Since I’ve already verified that my current setup works on the device, I’ll stick with it for now.\n\nhttps://github.com/Oneplus13T-AOSP/android_vendor_extraPatches/commit/a8f2c8e599a14985fe15c7407238a7e1ebff69ce\n\nhttps://github.com/Oneplus13T-AOSP/android_kernel_oneplus_sm8750-modules/commit/184f7fd2b24ee3e41275e0c01fca2286cbc76d9c\n\nhttps://github.com/Oneplus13T-AOSP/android_device_oneplus_pagani/commit/08a040bf219e1201039e314065a51d6a62dd62d9\n\nhttps://github.com/Oneplus13T-AOSP/android_device_oneplus_pagani/commit/a9a498ae9d6abc670858267482288ed1e5c00b11\n\nPersonally, I would prefer an alternative that is a bit more definitive and refined.",
+      "parentUuid": "7c650412_03b3d117",
+      "revId": "6a1d9e25f123bdffefee63f70f8e93406d6edd9f",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
