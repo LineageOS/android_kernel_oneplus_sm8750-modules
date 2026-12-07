@@ -12,6 +12,7 @@
 #include <linux/firmware.h>
 #include <linux/proc_fs.h>
 #include <linux/mman.h>
+#include <linux/sizes.h>
 
 #include "haptic_hv.h"
 #include "haptic_hv_reg.h"
@@ -970,6 +971,47 @@ static void input_vib_work_routine(struct work_struct *work)
 	mutex_unlock(&aw_haptic->lock);
 }
 
+/* struct effect_stream of vendor/qcom/opensource/vibrator, 24 kHz signed 8-bit samples */
+struct qti_effect_stream {
+	uint32_t effect_id;
+	uint32_t length;
+	uint32_t play_rate_hz;
+	const int8_t __user *data;
+};
+
+static int input_upload_stream(struct aw_haptic *aw_haptic, struct ff_effect *effect)
+{
+	struct qti_effect_stream stream;
+	struct aw_haptic_container *aw_rtp;
+
+	if (copy_from_user(&stream, effect->u.periodic.custom_data, sizeof(stream)))
+		return -EFAULT;
+	if (!stream.length || stream.length > SZ_1M)
+		return -EINVAL;
+	aw_rtp = vmalloc(stream.length + sizeof(int));
+	if (!aw_rtp)
+		return -ENOMEM;
+	if (copy_from_user(aw_rtp->data, stream.data, stream.length)) {
+		vfree(aw_rtp);
+		return -EFAULT;
+	}
+	aw_rtp->len = stream.length;
+
+	mutex_lock(&aw_haptic->rtp_lock);
+	aw_haptic->rtp_init = false;
+	aw_haptic->rtp_cnt = 0;
+	vfree(aw_haptic->aw_rtp);
+	aw_haptic->aw_rtp = aw_rtp;
+	mutex_unlock(&aw_haptic->rtp_lock);
+	mutex_lock(&aw_haptic->lock);
+	aw_haptic->activate_mode = AW_RTP_MODE;
+	aw_haptic->rtp_stream = true;
+	aw_haptic->gain = effect->u.periodic.magnitude * 0x80 / 0x7fff;
+	mutex_unlock(&aw_haptic->lock);
+
+	return 0;
+}
+
 static int input_upload_effect(struct input_dev *dev, struct ff_effect *effect,
 			       struct ff_effect *old)
 {
@@ -987,6 +1029,11 @@ static int input_upload_effect(struct input_dev *dev, struct ff_effect *effect,
 		aw_info("waveform id = %d", aw_haptic->index);
 		break;
 	case FF_PERIODIC:
+		if (effect->u.periodic.custom_len == sizeof(struct qti_effect_stream)) {
+			mutex_unlock(&aw_haptic->lock);
+			return input_upload_stream(aw_haptic, effect);
+		}
+		aw_haptic->rtp_stream = false;
 		ret = copy_from_user(&wav_id, effect->u.periodic.custom_data, sizeof(short));
 		if (ret) {
 			aw_err("copy from user error %d!!", ret);
@@ -1552,6 +1599,10 @@ static void rtp_work_routine(struct work_struct *work)
 	}
 	mutex_unlock(&aw_haptic->lock);
 	mutex_lock(&aw_haptic->rtp_lock);
+	if (aw_haptic->rtp_stream) {
+		mutex_unlock(&aw_haptic->rtp_lock);
+		goto rtp_go;
+	}
 	/* fw loaded */
 	ret = request_firmware(&rtp_file, aw_rtp_name[aw_haptic->rtp_file_num], aw_haptic->dev);
 	if (ret < 0) {
@@ -1603,6 +1654,7 @@ static void rtp_work_routine(struct work_struct *work)
 #endif
 	mutex_unlock(&aw_haptic->rtp_lock);
 	release_firmware(rtp_file);
+rtp_go:
 	mutex_lock(&aw_haptic->lock);
 	aw_haptic->rtp_init = true;
 

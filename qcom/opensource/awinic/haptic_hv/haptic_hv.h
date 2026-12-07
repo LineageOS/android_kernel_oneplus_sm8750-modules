@@ -687,6 +687,7 @@ struct aw_haptic {
 	/* AW869XX */
 	bool i2s_config;
 	bool rtp_init;
+	bool rtp_stream;
 	bool ram_init;
 	bool dual_flag;
 	bool osc_cali_flag;
