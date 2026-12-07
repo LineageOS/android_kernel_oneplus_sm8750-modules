@@ -635,6 +635,7 @@ struct aw_haptic_audio {
 struct aw_haptic_dts_info {
 	/* COMMON */
 	uint8_t mode;
+	uint8_t ram_loop_index;
 	uint8_t f0_cali_percent;
 	uint8_t duration_time[3];
 	uint32_t f0_pre;

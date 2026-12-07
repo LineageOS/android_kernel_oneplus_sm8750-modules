@@ -177,6 +177,7 @@ static int parse_dt_gpio(struct device *dev, struct aw_haptic *aw_haptic, struct
 	val = of_property_read_u8(np, "mode", &aw_haptic->info.mode);
 	if (val != 0)
 		aw_info("mode not found");
+	of_property_read_u8(np, "ram_loop_index", &aw_haptic->info.ram_loop_index);
 #ifdef AW_DOUBLE
 	if (of_device_is_compatible(np, "awinic,haptic_hv_l")) {
 		aw_info("compatible left vibrator.");
@@ -1025,7 +1026,7 @@ static int input_upload_effect(struct input_dev *dev, struct ff_effect *effect,
 	case FF_CONSTANT:
 		aw_haptic->activate_mode = AW_RAM_LOOP_MODE;
 		aw_haptic->duration = effect->replay.length;
-		aw_haptic->index = aw_haptic->ram.ram_num;
+		aw_haptic->index = aw_haptic->info.ram_loop_index ?: aw_haptic->ram.ram_num;
 		aw_info("waveform id = %d", aw_haptic->index);
 		break;
 	case FF_PERIODIC:
