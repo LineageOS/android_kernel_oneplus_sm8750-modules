@@ -16,6 +16,24 @@
       "message": "Why do you need to rename it?",
       "revId": "62d53abe240d8499287eaa786cbc4f4c8185f4ca",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b8f820_3bd11135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-08T10:25:32Z",
+      "side": 1,
+      "message": "https://github.com/LineageOS/android_vendor_qcom_opensource_vibrator/blob/lineage-24.0/aidl/VibratorOL/Vibrator.cpp#L140",
+      "parentUuid": "042c14fd_a2bfad1f",
+      "revId": "62d53abe240d8499287eaa786cbc4f4c8185f4ca",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
