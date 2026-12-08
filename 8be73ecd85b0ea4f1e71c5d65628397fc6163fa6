@@ -16,6 +16,24 @@
       "message": "The driver doesn\u0027t belong in qcom/opensource.",
       "revId": "8be73ecd85b0ea4f1e71c5d65628397fc6163fa6",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6932adab_58f8206a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35436
+      },
+      "writtenOn": "2026-12-08T12:52:20Z",
+      "side": 1,
+      "message": "update path as per \nhttps://review.lineageos.org/c/LineageOS/android_kernel_oneplus_sm8550-modules/+/514924",
+      "parentUuid": "be236257_be70c0c7",
+      "revId": "8be73ecd85b0ea4f1e71c5d65628397fc6163fa6",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
